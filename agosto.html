@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Leads - Sollaris Energia</title>
+    <style>
+        /* Reset e configurações básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Paleta de cores da Sollaris Energia */
+        :root {
+            --primary-blue: #134986;
+            --primary-green: #3CB44A;
+            --primary-orange: #FBC116;
+            --primary-gray: #6E757C;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #2c3e50;
+            --border-color: #e9ecef;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e5aa8 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .header .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .header .meta-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Cards de seção */
+        .section-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #4bc850 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        /* Grid de métricas */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 4px solid var(--primary-orange);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--primary-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabelas */
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Badges de status */
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-agendado {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pendente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-problema {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-top {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, #ffd700 100%);
+            color: #333;
+        }
+
+        /* Alertas e insights */
+        .alert {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-critical {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        /* Lista de ações */
+        .action-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .action-item {
+            background: #f8f9fa;
+            margin: 0.5rem 0;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-green);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .action-priority {
+            background: var(--primary-orange);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* Gráficos simples com CSS */
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+
+        .chart-label {
+            min-width: 120px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .chart-bar-fill {
+            height: 20px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #4bc850 100%);
+            border-radius: 10px;
+            margin: 0 1rem;
+            position: relative;
+            min-width: 20px;
+        }
+
+        .chart-value {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header .meta-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .container {
+                padding: 1rem 0.5rem;
+            }
+
+            .section-content {
+                padding: 1rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Utilitários */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-bold { font-weight: 700; }
+        .text-primary { color: var(--primary-blue); }
+        .text-success { color: var(--primary-green); }
+        .text-warning { color: var(--primary-orange); }
+        .mb-2 { margin-bottom: 1rem; }
+        .mt-2 { margin-top: 1rem; }
+
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print styles */
+        @media print {
+            .header {
+                background: var(--primary-blue) !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .section-card {
+                break-inside: avoid;
+                margin-bottom: 1rem;
+            }
+            
+            .table-container {
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>📊 Relatório de Leads - Sollaris Energia</h1>
+        <div class="subtitle">Análise de Performance Comercial</div>
+        <div class="meta-info">
+            <div class="meta-item">📅 Período: Agosto 2025</div>
+            <div class="meta-item">📋 Data do Relatório: 22/08/2025</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Seção 1: Visão Geral -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                📈 Visão Geral (Executivo)
+            </div>
+            <div class="section-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">47</div>
+                        <div class="metric-label">Total de Leads Gerados</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">41 (87,2%)</div>
+                        <div class="metric-label">Leads com Data Completa</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">R$ 1.347.892,23</div>
+                        <div class="metric-label">Receita Potencial Real</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">R$ 30.634,37</div>
+                        <div class="metric-label">Ticket Médio Real</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">18.070,4 kWh</div>
+                        <div class="metric-label">Consumo Total</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Origem dos Leads:</strong> META - 100% dos leads identificados<br>
+                    <strong>Outras Origens:</strong> Não identificadas no período
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 2: Distribuição dos Leads -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                🎯 Distribuição dos Leads
+            </div>
+            <div class="section-content">
+                <h3 class="mb-2">Por Supervisor</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supervisor</th>
+                                <th>Quantidade</th>
+                                <th>Percentual</th>
+                                <th>Receita Potencial Real</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ROBSON</strong></td>
+                                <td>24 leads</td>
+                                <td>51,1%</td>
+                                <td>R$ 688.479,75</td>
+                            </tr>
+                            <tr>
+                                <td><strong>KARINA</strong></td>
+                                <td>23 leads</td>
+                                <td>48,9%</td>
+                                <td>R$ 659.412,48</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-success">
+                    <strong>✅ Distribuição Equilibrada:</strong> 51,1% vs 48,9% entre supervisores<br>
+                    <strong>⚖️ Diferença:</strong> Apenas 2,2% - dentro do aceitável
+                </div>
+
+                <h3 class="mb-2 mt-2">Por Executivo Comercial</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Executivo</th>
+                                <th>Quantidade</th>
+                                <th>Percentual</th>
+                                <th>Supervisor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>JAMARA</strong></td>
+                                <td>11 leads</td>
+                                <td>23,4%</td>
+                                <td>ROBSON</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ROBSON</strong></td>
+                                <td>10 leads</td>
+                                <td>21,3%</td>
+                                <td>ROBSON</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DAYMLER</strong></td>
+                                <td>8 leads</td>
+                                <td>17,0%</td>
+                                <td>ROBSON</td>
+                            </tr>
+                            <tr>
+                                <td><strong>KARINA</strong></td>
+                                <td>7 leads</td>
+                                <td>14,9%</td>
+                                <td>KARINA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CLEBER</strong></td>
+                                <td>4 leads</td>
+                                <td>8,5%</td>
+                                <td>KARINA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MOTA/ALESSANDRO</strong></td>
+                                <td>4 leads</td>
+                                <td>8,5%</td>
+                                <td>KARINA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NOELYNE</strong></td>
+                                <td>1 lead</td>
+                                <td>2,1%</td>
+                                <td>KARINA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ALEXANDRE SILVA</strong></td>
+                                <td>1 lead</td>
+                                <td>2,1%</td>
+                                <td>KARINA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 3: Qualidade e Status -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                ✅ Qualidade e Status
+            </div>
+            <div class="section-content">
+                <h3 class="mb-2">Completude dos Dados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Campo</th>
+                                <th>Leads Completos</th>
+                                <th>Taxa de Completude</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Nome</strong></td>
+                                <td>46/47</td>
+                                <td>97,9%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Telefone</strong></td>
+                                <td>45/47</td>
+                                <td>95,7%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cidade</strong></td>
+                                <td>44/47</td>
+                                <td>93,6%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Valor Fatura</strong></td>
+                                <td>44/47</td>
+                                <td>93,6%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>kWh</strong></td>
+                                <td>38/47</td>
+                                <td>80,9%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-critical">
+                    <strong>🔴 Problemas Críticos:</strong><br>
+                    • 3 leads sem telefone válido<br>
+                    • 3 leads sem cidade identificada<br>
+                    • 9 leads sem dados de kWh
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>🟡 Atenção:</strong><br>
+                    • Variação nos formatos de CEP e endereços<br>
+                    • 1 lead com dados totalmente incompletos (RONY FERNANDES)
+                </div>
+
+                <h3 class="mb-2 mt-2">Leads por Faixa de Projeto</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Faixa de Projeto</th>
+                                <th>Quantidade</th>
+                                <th>Percentual</th>
+                                <th>Receita</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>3-4kWp</strong> (até R$ 17.872)</td>
+                                <td>18 leads</td>
+                                <td>40,9%</td>
+                                <td>R$ 278.508,52</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5kWp</strong> (R$ 20.534)</td>
+                                <td>10 leads</td>
+                                <td>22,7%</td>
+                                <td>R$ 205.340,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6-7kWp</strong> (R$ 21.780 - R$ 27.309)</td>
+                                <td>8 leads</td>
+                                <td>18,2%</td>
+                                <td>R$ 196.236,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>8-10kWp</strong> (R$ 28.555 - R$ 35.016)</td>
+                                <td>5 leads</td>
+                                <td>11,4%</td>
+                                <td>R$ 158.361,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acima 10kWp</strong> (R$ 37.502+)</td>
+                                <td>3 leads</td>
+                                <td>6,8%</td>
+                                <td>R$ 509.447,71</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 4: Velocidade de Atendimento -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                ⚡ Velocidade de Atendimento
+            </div>
+            <div class="section-content">
+                <h3 class="mb-2">Tempo Médio de Resposta</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">8 (19,5%)</div>
+                        <div class="metric-label">Mesmo Dia</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">22 (53,7%)</div>
+                        <div class="metric-label">1 Dia</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">8 (19,5%)</div>
+                        <div class="metric-label">2-3 Dias</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">3 (7,3%)</div>
+                        <div class="metric-label">Mais de 3 Dias</div>
+                    </div>
+                </div>
+
+                <h3 class="mb-2 mt-2">Performance por Supervisor</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supervisor</th>
+                                <th>Tempo Médio</th>
+                                <th>Leads Mesmo Dia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>KARINA</strong></td>
+                                <td>1,2 dias</td>
+                                <td>22%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ROBSON</strong></td>
+                                <td>1,4 dias</td>
+                                <td>17%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Status Atual:</strong><br>
+                    • <strong>Leads com Agendamento:</strong> 41 leads (87,2%)<br>
+                    • <strong>Leads Pendentes:</strong> 6 leads (12,8%)
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 5: Resultados Iniciais -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                💰 Resultados Iniciais
+            </div>
+            <div class="section-content">
+                <div class="alert alert-success">
+                    <strong>Pipeline Gerado:</strong><br>
+                    • <strong>Receita Potencial Real:</strong> R$ 1.347.892,23<br>
+                    • <strong>Ticket Médio Real:</strong> R$ 30.634,37<br>
+                    • <strong>Maior Oportunidade:</strong> R$ 103.610,60 (MARCIA - 25kWp)<br>
+                    • <strong>Projeto Fibrocimento:</strong> GRAILSON (R$ 80.081,96 - 20kWp)
+                </div>
+
+                <h3 class="mb-2 mt-2">Top 10 Oportunidades (Valor Real do Projeto)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Vendedor</th>
+                                <th>Fatura</th>
+                                <th>Projeto Estimado</th>
+                                <th>Cidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>MARCIA</strong> <span class="status-badge status-top">TOP 1</span></td>
+                                <td>JAMARA</td>
+                                <td>R$ 1.300</td>
+                                <td>R$ 103.610,60 (25kWp)</td>
+                                <td>CONDOR/BELÉM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GRAILSON</strong> <span class="status-badge status-top">TOP 2</span></td>
+                                <td>KARINA</td>
+                                <td>R$ 1.200</td>
+                                <td>R$ 80.081,96 (20kWp)</td>
+                                <td>MOSQUEIRO</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ADRIANE</strong> <span class="status-badge status-top">TOP 3</span></td>
+                                <td>CLEBER</td>
+                                <td>R$ 1.000</td>
+                                <td>R$ 64.903,49 (16kWp)</td>
+                                <td>MÃE DO RIO</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JOEL</strong></td>
+                                <td>ALEXANDRE SILVA</td>
+                                <td>R$ 950</td>
+                                <td>R$ 57.844,77 (15kWp)</td>
+                                <td>BELÉM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ANTONIO RONALDO</strong></td>
+                                <td>KARINA</td>
+                                <td>R$ 800</td>
+                                <td>R$ 45.741,41 (12kWp)</td>
+                                <td>CAPANEMA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FRANCISCO</strong></td>
+                                <td>JAMARA</td>
+                                <td>R$ 800</td>
+                                <td>R$ 45.741,41 (12kWp)</td>
+                                <td>TAPANA-BELÉM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>EVERALDO</strong></td>
+                                <td>JAMARA</td>
+                                <td>R$ 750</td>
+                                <td>R$ 41.371,64 (11kWp)</td>
+                                <td>CABANAGEM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JACI</strong></td>
+                                <td>ROBSON</td>
+                                <td>R$ 750</td>
+                                <td>R$ 41.371,64 (11kWp)</td>
+                                <td>ABAETETUBA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JAILSON</strong></td>
+                                <td>ROBSON</td>
+                                <td>R$ 700</td>
+                                <td>R$ 37.502,56 (10kWp)</td>
+                                <td>MARITUBA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>WANESSA</strong></td>
+                                <td>ROBSON</td>
+                                <td>R$ 633</td>
+                                <td>R$ 35.016,61 (10kWp)</td>
+                                <td>TOMÉ AÇU</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Distribuição Geográfica - Principais Cidades:</strong><br>
+                    • Ananindeua: 7 leads<br>
+                    • Belém: 6 leads<br>
+                    • Abaetetuba: 3 leads<br>
+                    • Demais cidades: 31 leads (distribuídos)
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 6: Insights Estratégicos -->
+        <div class="section-card fade-in">
+            <div class="section-header">
+                💡 Principais Insights Estratégicos
+            </div>
+            <div class="section-content">
+                <div class="alert alert-critical">
+                    <h4>🚨 INSIGHTS CRÍTICOS - AÇÃO IMEDIATA</h4>
+                </div>
+
+                <h4 class="mb-2">🥇 JAMARA - Líder em Oportunidades Grandes</h4>
+                <ul class="action-list">
+                    <li class="action-item">
+                        <div class="action-priority">TOP</div>
+                        <div><strong>MARCIA (R$ 103.610)</strong> - MAIOR PROJETO DO MÊS</div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority">ALTO</div>
+                        <div><strong>Francisco:</strong> R$ 45.741 + <strong>Everaldo:</strong> R$ 41.371 = R$ 190.723 total</div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority">AÇÃO</div>
+                        <div>JAMARA precisa de suporte prioritário da supervisão</div>
+                    </li>
+                </ul>
+
+                <h4 class="mb-2 mt-2">🎯 KARINA - Projetos Premium</h4>
+                <ul class="action-list">
+                    <li class="action-item">
+                        <div class="action-priority">SPEC</div>
+                        <div><strong>GRAILSON:</strong> R$ 80.081 (Fibrocimento - cliente especial)</div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority">ALTO</div>
+                        <div><strong>Antonio Ronaldo:</strong> R$ 45.741 (Capanema)</div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority">AÇÃO</div>
+                        <div>Acompanhar de perto esses 2 leads premium</div>
+                    </li>
+                </ul>
+
+                <h4 class="mb-2 mt-2">📊 ROBSON - Volume Consistente</h4>
+                <ul class="action-list">
+                    <li class="action-item">
+                        <div class="action-priority">VOL</div>
+                        <div><strong>3 projetos</strong> entre R$ 35-41k (JACI, JAILSON, WANESSA)</div>
+                    </li>
+                    <li class="action-item">
+                        <div class="action-priority">AÇÃO</div>
+                        <div>Foco na conversão - tem volume mas projetos menores</div>
+                    </li>
+                </ul>
+
+                <div class="alert alert-warning">
+                    <h4>💰 DISTRIBUIÇÃO DO PIPELINE TOP 10:</h4>
+                    <div class="chart-bar">
+                        <div class="chart-label">JAMARA:</div>
+                        <div class="chart-bar-fill" style="width: 34.4%;"></div>
+                        <div class="chart-value">R$ 190.723 (34,4%)</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">KARINA:</div>
+                        <div class="chart-bar-fill" style="width: 22.7%;"></div>
+                        <div class="chart-value">R$ 125.823 (22,7%)</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">ROBSON:</div>
+                        <div class="chart-bar-fill" style="width: 20.6%;"></div>
+                        <div class="chart-value">R$ 113.891 (20,6%)</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">CLEBER:</div>
+                        <div class="chart-bar-fill" style="width: 11.7%;"></div>
+                        <div class="chart-value">R$ 64.903 (11,7%)</div>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="chart-label">ALEXANDRE:</div>
+                        <div class="chart-bar-fill" style="width: 10.4%;"></div>
+                        <div class="chart-value">R$ 57.844 (10,4%)</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-success">
+                    <h4>🎯 AÇÕES PRIORITÁRIAS POR VENDEDOR:</h4>
+                    <ol>
+                        <li><strong>JAMARA:</strong> Dedicação exclusiva aos 3 top leads esta semana</li>
+                        <li><strong>KARINA:</strong> Visita presencial no GRAILSON (projeto fibrocimento)</li>
+                        <li><strong>ROBSON:</strong> Acelerar fechamento dos 3 projetos 10kWp+</li>
+                        <li><strong>CLEBER:</strong> Suporte técnico para ADRIANE (16kWp)</li>
+                        <li><strong>ALEXANDRE:</strong> Follow-up intensivo com JOEL</li>
+                    </ol>
+                </div>
+
+                <h4 class="mb-2 mt-2">🔧 Melhorias Necessárias</h4>
+                
+                <div class="alert alert-critical">
+                    <h5>Imediatas (Esta Semana)</h5>
+                    <ol>
+                        <li><strong>Focar nos Top Leads:</strong> Priorizar atendimento aos 10 maiores projetos (R$ 553.629,69)</li>
+                        <li><strong>Completar dados de kWh:</strong> 9 leads precisam dessa informação</li>
+                        <li><strong>Validar telefones:</strong> 3 leads com contatos incompletos</li>
+                        <li><strong>Estratégia Fibrocimento:</strong> GRAILSON precisa de atenção especial (R$ 80k)</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-warning">
+                    <h5>Médio Prazo (Próximo Mês)</h5>
+                    <ol>
+                        <li><strong>Segmentação por Valor:</strong> Criar fluxos diferenciados para projetos 15kWp+</li>
+                        <li><strong>Diversificar Origens:</strong> 100% dos leads vêm da META - explorar outras fontes</li>
+                        <li><strong>Qualificação Prévia:</strong> Filtrar leads com fatura mínima de R$ 300</li>
+                        <li><strong>Sistema de CRM:</strong> Implementar acompanhamento por valor de projeto</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section-card fade-in">
+            <div class="section-content text-center">
+                <p><strong>Sollaris Energia</strong> - Relatório gerado automaticamente em 22/08/2025</p>
+                <p style="color: var(--primary-gray); font-size: 0.9rem;">Este relatório contém informações confidenciais e é destinado apenas ao uso interno.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Adicionar animações de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.section-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                observer.observe(card);
+            });
+
+            // Adicionar funcionalidade de impressão
+            const printButton = document.createElement('button');
+            printButton.innerHTML = '🖨️ Imprimir Relatório';
+            printButton.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--primary-blue);
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 25px;
+                cursor: pointer;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 1000;
+            `;
+            
+            printButton.addEventListener('click', () => window.print());
+            document.body.appendChild(printButton);
+        });
+    </script>
+</body>
+</html>
+
